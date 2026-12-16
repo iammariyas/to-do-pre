@@ -88,7 +88,6 @@ formElement.addEventListener("submit", (event) => {
 	if (!item) {
 		inputElement.setCustomValidity("Введите текст задачи");
 		inputElement.reportValidity();
-		inputElement.setCustomValidity("");
 		return;
 	}
 
@@ -98,4 +97,8 @@ formElement.addEventListener("submit", (event) => {
 	saveTasks(getTasksFromDOM());
 
 	inputElement.value = "";
+});
+
+inputElement.addEventListener("input", () => {
+    inputElement.setCustomValidity("");
 });
